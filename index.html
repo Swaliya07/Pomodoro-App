@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Basic Pomodoro Timer</title>
+  <style>
+     body{
+            font-family: Arial, Helvetica, sans-serif;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            background: linear-gradient(to right, #b168ac, #5ea2a0);
+            color: white;
+        }
+
+        #container{
+            width: 350px;
+            background: rgb(95, 137, 155);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgb(148, 162, 224);
+        }
+
+        h2{
+            margin: 12px 16px;
+            margin-left: 10px;
+            font-weight: 30px;
+        }
+       
+        #timer{
+        font-size: 50px;
+        font-weight: bold;
+        padding: 8px;
+        margin: 20px 0;
+        background-color: aliceblue;
+        color: gray;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+       }
+
+       button {
+        color: white;
+        background-color: rgb(96 186 167);
+        padding: 12px 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 20px;
+        transition: 0,2s;
+        margin: 12px;
+ 
+
+       }
+       button:hover{
+       background-color: darkgreen;
+       }
+
+   </style>
+</head>
+<body>
+    <div id="container">
+<h1>Pomodoro Timer</h1>
+<div id="timer">25:00</div>
+<button id="start">Start</button>
+<button id="pause">Pause</button>
+<button id="reset">Reset</button>
+</div>
+
+
+<script>
+let timer;
+let timeLeft = 25 * 60;
+let isRunning = false;
+
+
+const timerDisplay = document.getElementById('timer');
+const startBtn = document.getElementById('start');
+const pauseBtn = document.getElementById('pause');
+const resetBtn = document.getElementById('reset');
+
+
+function updateDisplay() {
+const minutes = Math.floor(timeLeft / 60);
+const seconds = timeLeft % 60;
+timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+
+function startTimer() {
+if (isRunning) return;
+isRunning = true;
+timer = setInterval(() => {
+if (timeLeft > 0) {
+timeLeft--;
+updateDisplay();
+} else {
+clearInterval(timer);
+isRunning = false;
+alert('Time is up!');
+}
+}, 1000);
+}
+
+
+function pauseTimer() {
+clearInterval(timer);
+isRunning = false;
+}
+
+
+function resetTimer() {
+clearInterval(timer);
+isRunning = false;
+timeLeft = 25 * 60;
+updateDisplay();
+}
+
+
+startBtn.addEventListener('click', startTimer);
+pauseBtn.addEventListener('click', pauseTimer);
+resetBtn.addEventListener('click', resetTimer);
+
+
+updateDisplay();
+
+
+
+
+  </script>
+</body>
+</html>
